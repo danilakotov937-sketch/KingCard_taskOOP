@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import king.model.Rank;
 import king.model.Trick;
 import king.rules.Contract;
+import king.rules.NoHeartsContract;
+import king.rules.NoKingContract;
 import king.rules.NoLastTwoContract;
 import king.rules.NoTricksContract;
 import king.rules.PerCardContract;
@@ -29,6 +31,12 @@ class ContractTest {
     }
 
     @Test
+    void noHeartsCountsHeartCards() {
+        assertEquals(-4, new NoHeartsContract().points(trick("7H 8H 9S 10S"), 0));
+        assertEquals(0, new NoHeartsContract().points(trick("7S 8S 9S 10S"), 0));
+    }
+
+    @Test
     void perCardContractCountsMatchingCards() {
         Contract queens = new PerCardContract("Дамы", c -> c.rank() == Rank.QUEEN ? -4 : 0);
         assertEquals(-8, queens.points(trick("QS QH 9S 10S"), 0));
@@ -44,9 +52,22 @@ class ContractTest {
     }
 
     @Test
+    void kingPenaltyOnlyForKingOfHearts() {
+        assertEquals(-16, new NoKingContract().points(trick("KH 8S 9S 10S"), 0));
+        assertEquals(0, new NoKingContract().points(trick("KS 8H 9S 10S"), 0));
+    }
+
+    @Test
     void takeTricksRewardsAndUsesTrump() {
         Contract c = new TakeTricksContract(1);
         assertEquals(3, c.points(trick("7S 8S 9S 10S"), 0));
         assertTrue(c.usesTrump());
+    }
+
+    @Test
+    void standardSetHasTenContractsAndFourWithTrump() {
+        var all = Contract.standardTen();
+        assertEquals(10, all.size());
+        assertEquals(4, all.stream().filter(Contract::usesTrump).count());
     }
 }

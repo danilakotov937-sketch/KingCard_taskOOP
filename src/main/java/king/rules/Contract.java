@@ -16,6 +16,11 @@ public interface Contract {
     /** Возвращает название кона. */
     String title();
 
+    /** Показывает, нужно ли в коне брать взятки (кон на взятие), а не избегать их. */
+    default boolean isPositive() {
+        return false;
+    }
+
     /** Показывает, разыгрывается ли в коне козырь. */
     default boolean usesTrump() {
         return false;

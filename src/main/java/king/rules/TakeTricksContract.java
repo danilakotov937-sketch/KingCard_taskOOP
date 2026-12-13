@@ -21,6 +21,11 @@ public class TakeTricksContract implements Contract {
     }
 
     @Override
+    public boolean isPositive() {
+        return true;
+    }
+
+    @Override
     public boolean usesTrump() {
         return true;
     }

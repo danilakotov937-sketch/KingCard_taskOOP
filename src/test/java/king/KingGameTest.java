@@ -90,4 +90,18 @@ class KingGameTest {
         KingGame game = playFull(4);
         assertThrows(IllegalMoveException.class, () -> game.play(0, Card.parse("7S")));
     }
+
+    @Test
+    void journalAndDealPointsAreKept() {
+        KingGame game = playFull(6);
+        assertEquals(320, game.moves().size());
+        assertEquals(10, game.dealPoints().size());
+        int[] sum = new int[4];
+        for (int[] points : game.dealPoints()) {
+            for (int i = 0; i < 4; i++) {
+                sum[i] += points[i];
+            }
+        }
+        assertArrayEquals(game.totals(), sum);
+    }
 }

@@ -21,6 +21,8 @@ public class KingGame {
     private final List<Contract> contracts;
     private final int[] totals = new int[Trick.PLAYERS];
     private final List<GameEvent> events = new ArrayList<>();
+    private final List<Card> moves = new ArrayList<>();
+    private final List<int[]> dealPoints = new ArrayList<>();
     private Deal deal;
     private int dealIndex = 0;
     private boolean finished = false;
@@ -43,6 +45,16 @@ public class KingGame {
     /** Возвращает журнал событий партии (только для чтения). */
     public List<GameEvent> events() {
         return Collections.unmodifiableList(events);
+    }
+
+    /** Возвращает все сыгранные карты по порядку (журнал ходов; игрока определяют правила). */
+    public List<Card> moves() {
+        return Collections.unmodifiableList(moves);
+    }
+
+    /** Возвращает очки игроков за каждый завершённый кон. */
+    public List<int[]> dealPoints() {
+        return Collections.unmodifiableList(dealPoints);
     }
 
     /** Проверяет, что все коны сыграны. */
@@ -99,6 +111,7 @@ public class KingGame {
             throw new IllegalMoveException("Партия уже закончена");
         }
         deal.play(seat, card);
+        moves.add(card);
         if (deal.isFinished()) {
             finishDeal();
         }
@@ -106,6 +119,7 @@ public class KingGame {
 
     private void finishDeal() {
         int[] points = deal.points();
+        dealPoints.add(points);
         for (int i = 0; i < totals.length; i++) {
             totals[i] += points[i];
         }

@@ -32,6 +32,11 @@ public record Card(Suit suit, Rank rank) {
         throw new IllegalArgumentException("Неверная карта: " + text);
     }
 
+    /** Возвращает короткую запись карты для файлов, например "KH" или "10S" (обратна к {@link #parse}). */
+    public String code() {
+        return rank.label() + suit.name().charAt(0);
+    }
+
     /** Проверяет, что это король червей («кинг»). */
     public boolean isKingOfHearts() {
         return suit == Suit.HEARTS && rank == Rank.KING;
